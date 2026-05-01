@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "name": "Sticky Grilled Chicken",
+    "category": "main",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-1.png"
+  },
+  {
+    "id": 2,
+    "name": "Sticky Grilled Chicken",
+    "category": "main",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-2.png"
+  },
+  {
+    "id": 3,
+    "name": "Sticky Grilled Chicken",
+    "category": "main",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-3.png"
+  },
+  {
+    "id": 4,
+    "name": "Sticky Grilled Chicken",
+    "category": "starter",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-4.png"
+  },
+  {
+    "id": 5,
+    "name": "Sticky Grilled Chicken",
+    "category": "soup",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-5.png"
+  },
+  {
+    "id": 6,
+    "name": "Sticky Grilled Chicken",
+    "category": "rice",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-6.png"
+  },
+  {
+    "id": 7,
+    "name": "Sticky Grilled Chicken",
+    "category": "drink",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-7.png"
+  },
+  {
+    "id": 8,
+    "name": "Sticky Grilled Chicken",
+    "category": "main",
+    "price": "$20.50",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+    "ingredients": "Bone-in pork chops, honey, red pepper, cumin, apple cider vinegar, vegetable oil",
+    "image": "assets/images/menu-8.png"
+  },
+  {
+    "id": 1777363961503,
+    "name": "chicken soup",
+    "category": "soup",
+    "price": "$100",
+    "description": "yummy",
+    "ingredients": "soya sauce",
+    "image": ""
+  },
+  {
+    "id": 1777460922274,
+    "name": "chicken soup",
+    "category": "soup",
+    "price": "$100",
+    "description": "sfdsdfdsf",
+    "ingredients": "sdfsdggddgsdfgsdfgfdsgsdfgsdfgsfdgsfdfddfg",
+    "image": ""
+  },
+  {
+    "id": 1777461412891,
+    "name": "chicken soup",
+    "category": "soup",
+    "price": "300$",
+    "description": "sdfsdf",
+    "ingredients": "sdfdsfsdgfdsgvsdfgsfg",
+    "image": ""
+  }
+]

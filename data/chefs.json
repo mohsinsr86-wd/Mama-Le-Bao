@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Chef Nguyen",
+    "role": "Head Chef",
+    "image": "assets/images/chef-1.png"
+  },
+  {
+    "id": 2,
+    "name": "Chef Minh",
+    "role": "Sous Chef",
+    "image": "assets/images/chef-2.png"
+  },
+  {
+    "id": 3,
+    "name": "Chef Linh",
+    "role": "Pastry Chef",
+    "image": "assets/images/chef-3.png"
+  },
+  {
+    "id": 4,
+    "name": "Chef Anh",
+    "role": "Line Cook",
+    "image": "assets/images/chef-4.png"
+  },
+  {
+    "id": 1777626915272,
+    "name": "Mohsin",
+    "role": "Head Chef",
+    "image": "assets/images/chef-1.png"
+  }
+]

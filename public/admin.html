@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Mama Lê Bao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Dancing+Script:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --gold: #c9a84c;
+        --gold-lt: #e2c47a;
+        --bg: #0f0f0f;
+        --bg2: #1a1a1a;
+        --bg3: #222;
+        --border: #2e2e2e;
+        --text: #f0ece4;
+        --muted: #888;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Oswald", sans-serif;
+        min-height: 100vh;
+      }
+
+      .admin-header {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 0 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .badge {
+        font-size: 0.75rem;
+        background: var(--gold);
+        color: #000;
+        padding: 3px 10px;
+        letter-spacing: 1px;
+        font-weight: 600;
+      }
+      .btn-home {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        padding: 6px 16px;
+        cursor: pointer;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .btn-home:hover {
+        background: var(--gold);
+        color: #000;
+      }
+
+      .tabs {
+        display: flex;
+        border-bottom: 2px solid var(--border);
+        padding: 0 12px;
+        background: var(--bg2);
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .tab {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        padding: 16px 24px;
+        cursor: pointer;
+        text-transform: uppercase;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .tab.is-active {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+      }
+      .tab:hover {
+        color: var(--text);
+      }
+
+      .admin-body {
+        padding: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .page {
+        display: none;
+      }
+      .page.is-active {
+        display: block;
+      }
+
+      .page-eyebrow {
+        font-family: "Dancing Script", cursive;
+        color: var(--gold);
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+      }
+      .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+      }
+      .page-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 2px;
+        background: var(--gold);
+        margin-top: 10px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .stat-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--gold);
+      }
+      .stat-card__label {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .stat-card__value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .search {
+        flex: 1;
+        min-width: 200px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.85rem;
+        padding: 10px 16px;
+        outline: none;
+        letter-spacing: 1px;
+      }
+      .search:focus {
+        border-color: var(--gold);
+      }
+      .search::placeholder {
+        color: var(--muted);
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: #000;
+        border: none;
+        font-family: "Oswald", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        padding: 10px 20px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: background 0.2s;
+      }
+      .btn-gold:hover {
+        background: var(--gold-lt);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        padding: 10px 20px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: var(--gold);
+        color: #000;
+      }
+
+      .table-wrap {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+      thead {
+        background: var(--bg3);
+        border-bottom: 2px solid var(--gold);
+      }
+      th {
+        padding: 14px 18px;
+        text-align: left;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        color: var(--gold);
+        text-transform: uppercase;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      td {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(201, 168, 76, 0.04);
+      }
+      .badge-cat {
+        display: inline-block;
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        background: rgba(201, 168, 76, 0.15);
+        color: var(--gold);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+      }
+      .no-data {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+      }
+      .no-data span {
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+      .loading {
+        text-align: center;
+        padding: 60px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+      }
+
+      .btn-edit {
+        background: none;
+        border: 1px solid #444;
+        color: var(--gold);
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-family: "Oswald", sans-serif;
+        letter-spacing: 1px;
+        transition: all 0.2s;
+        margin-right: 4px;
+      }
+      .btn-edit:hover {
+        border-color: var(--gold);
+        background: rgba(201, 168, 76, 0.1);
+      }
+      .btn-delete {
+        background: none;
+        border: 1px solid #444;
+        color: #888;
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-family: "Oswald", sans-serif;
+        letter-spacing: 1px;
+        transition: all 0.2s;
+      }
+      .btn-delete:hover {
+        border-color: #c0392b;
+        color: #c0392b;
+      }
+
+      /* Card grids for gallery & chefs */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .admin-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .admin-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+      }
+      .admin-card__info {
+        padding: 10px 12px;
+      }
+      .admin-card__name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .admin-card__sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .admin-card__actions {
+        display: flex;
+        gap: 6px;
+        padding: 0 12px 12px;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.is-open {
+        display: flex;
+      }
+      .modal {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        padding: 36px;
+        width: 100%;
+        max-width: 520px;
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal__title {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+      }
+      .modal__close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      .modal__close:hover {
+        color: var(--text);
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.9rem;
+        padding: 10px 14px;
+        outline: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--gold);
+      }
+      .form-group textarea {
+        height: 80px;
+        resize: vertical;
+      }
+      .form-group select option {
+        background: var(--bg3);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .modal__actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .status-msg {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        margin-top: 8px;
+        min-height: 20px;
+      }
+      .status-msg.ok {
+        color: #4caf50;
+      }
+      .status-msg.err {
+        color: #e53935;
+      }
+      .img-preview {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        display: none;
+        margin-top: 8px;
+        border: 1px solid var(--border);
+      }
+      .img-preview.shown {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .admin-body {
+          padding: 20px;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .admin-header,
+        .tabs {
+          padding: 0 20px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a href="/" class="logo">MAMA LÊ <span>BAO</span></a>
+      <div class="header-right">
+        <span class="badge">ADMIN PANEL</span>
+        <a href="/" class="btn-home">← Back to Site</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab is-active" data-tab="reservations">
+        📋 Reservations
+      </button>
+      <button class="tab" data-tab="menu">🍜 Menu</button>
+      <button class="tab" data-tab="gallery">🖼️ Gallery</button>
+      <button class="tab" data-tab="chefs">👨‍🍳 Chefs</button>
+    </div>
+
+    <main class="admin-body">
+      <!-- RESERVATIONS -->
+      <div class="page is-active" id="page-reservations">
+        <p class="page-eyebrow">Dashboard</p>
+        <h1 class="page-title">Reservations</h1>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-card__label">Total</div>
+            <div class="stat-card__value" id="statTotal">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Today</div>
+            <div class="stat-card__value" id="statToday">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">This Month</div>
+            <div class="stat-card__value" id="statMonth">—</div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input
+            class="search"
+            type="text"
+            id="resSearch"
+            placeholder="Search by name, email, phone…"
+          />
+          <button class="btn-outline" onclick="loadReservations()">
+            ↻ Refresh
+          </button>
+          <button class="btn-gold" onclick="exportCSV()">Export CSV</button>
+        </div>
+        <div class="table-wrap" id="resTable">
+          <div class="loading">Loading…</div>
+        </div>
+      </div>
+
+      <!-- MENU -->
+      <div class="page" id="page-menu">
+        <p class="page-eyebrow">Manage</p>
+        <h1 class="page-title">Menu Items</h1>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Items</div>
+            <div class="stat-card__value" id="menuTotal">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Categories</div>
+            <div class="stat-card__value" id="menuCats">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Avg Price</div>
+            <div class="stat-card__value" id="menuAvg">—</div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input
+            class="search"
+            type="text"
+            id="menuSearch"
+            placeholder="Search menu items…"
+          />
+          <button class="btn-outline" onclick="loadMenu()">↻ Refresh</button>
+          <button class="btn-gold" onclick="openModal('menu')">
+            + Add Item
+          </button>
+        </div>
+        <div class="table-wrap" id="menuTable">
+          <div class="loading">Loading…</div>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="page" id="page-gallery">
+        <p class="page-eyebrow">Manage</p>
+        <h1 class="page-title">Gallery</h1>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Images</div>
+            <div class="stat-card__value" id="galleryTotal">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Status</div>
+            <div
+              class="stat-card__value"
+              style="font-size: 1rem; color: #4caf50"
+            >
+              Live ✓
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Last Added</div>
+            <div
+              class="stat-card__value"
+              id="galleryLast"
+              style="font-size: 0.9rem"
+            >
+              —
+            </div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn-outline" onclick="loadGallery()">↻ Refresh</button>
+          <button class="btn-gold" onclick="openModal('gallery')">
+            + Add Image
+          </button>
+        </div>
+        <div id="galleryWrap"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- CHEFS -->
+      <div class="page" id="page-chefs">
+        <p class="page-eyebrow">Manage</p>
+        <h1 class="page-title">Our Chefs</h1>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Chefs</div>
+            <div class="stat-card__value" id="chefsTotal">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Status</div>
+            <div
+              class="stat-card__value"
+              style="font-size: 1rem; color: #4caf50"
+            >
+              Live ✓
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Slider</div>
+            <div class="stat-card__value" style="font-size: 1rem">
+              Dynamic ✓
+            </div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn-outline" onclick="loadChefs()">↻ Refresh</button>
+          <button class="btn-gold" onclick="openModal('chef')">
+            + Add Chef
+          </button>
+        </div>
+        <div id="chefsWrap"><div class="loading">Loading…</div></div>
+      </div>
+    </main>
+
+    <!-- MENU MODAL -->
+    <div class="modal-overlay" id="menuModal">
+      <div class="modal">
+        <button class="modal__close" onclick="closeModal('menu')">✕</button>
+        <div class="modal__title" id="menuModalTitle">Add Menu Item</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name *</label
+            ><input type="text" id="mName" placeholder="Pho Bo" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="mCategory">
+              <option value="">Select…</option>
+              <option value="starter">Starter</option>
+              <option value="main">Main</option>
+              <option value="soup">Soup</option>
+              <option value="rice">Rice</option>
+              <option value="drink">Drink</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price *</label
+            ><input type="text" id="mPrice" placeholder="$20.50" />
+          </div>
+          <div class="form-group">
+            <label>Image Path</label
+            ><input
+              type="text"
+              id="mImage"
+              placeholder="assets/images/menu-1.png"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label
+          ><textarea id="mDesc" placeholder="Short description…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Ingredients</label
+          ><textarea
+            id="mIngr"
+            placeholder="Ingredient 1, ingredient 2…"
+          ></textarea>
+        </div>
+        <div class="status-msg" id="menuStatus"></div>
+        <div class="modal__actions">
+          <button class="btn-gold" onclick="saveMenu()">Save Item</button>
+          <button class="btn-outline" onclick="closeModal('menu')">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY MODAL -->
+    <div class="modal-overlay" id="galleryModal">
+      <div class="modal">
+        <button class="modal__close" onclick="closeModal('gallery')">✕</button>
+        <div class="modal__title" id="galleryModalTitle">Add Gallery Image</div>
+        <div class="form-group">
+          <label>Image Path *</label>
+          <input
+            type="text"
+            id="gImage"
+            placeholder="assets/images/gallery-7.png"
+            oninput="previewImg('gPreview', this.value)"
+          />
+          <img class="img-preview" id="gPreview" src="" alt="Preview" />
+        </div>
+        <div class="form-group">
+          <label>Alt Text</label
+          ><input type="text" id="gAlt" placeholder="Describe the image…" />
+        </div>
+        <div class="status-msg" id="galleryStatus"></div>
+        <div class="modal__actions">
+          <button class="btn-gold" onclick="saveGallery()">Save Image</button>
+          <button class="btn-outline" onclick="closeModal('gallery')">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEF MODAL -->
+    <div class="modal-overlay" id="chefModal">
+      <div class="modal">
+        <button class="modal__close" onclick="closeModal('chef')">✕</button>
+        <div class="modal__title" id="chefModalTitle">Add Chef</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name *</label
+            ><input type="text" id="cName" placeholder="Chef Nguyen" />
+          </div>
+          <div class="form-group">
+            <label>Role *</label
+            ><input type="text" id="cRole" placeholder="Head Chef" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image Path</label>
+          <input
+            type="text"
+            id="cImage"
+            placeholder="assets/images/chef-1.png"
+            oninput="previewImg('cPreview', this.value)"
+          />
+          <img class="img-preview" id="cPreview" src="" alt="Preview" />
+        </div>
+        <div class="status-msg" id="chefStatus"></div>
+        <div class="modal__actions">
+          <button class="btn-gold" onclick="saveChef()">Save Chef</button>
+          <button class="btn-outline" onclick="closeModal('chef')">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let allRes = [],
+        allMenu = [],
+        allGallery = [],
+        allChefs = [];
+      let editIds = { menu: null, gallery: null, chef: null };
+
+      // ── Tabs ──────────────────────────────────────────────────────
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("is-active"));
+          document
+            .querySelectorAll(".page")
+            .forEach((p) => p.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          document
+            .getElementById("page-" + tab.dataset.tab)
+            .classList.add("is-active");
+          const loaders = {
+            menu: loadMenu,
+            gallery: loadGallery,
+            chefs: loadChefs,
+          };
+          loaders[tab.dataset.tab]?.();
+        });
+      });
+
+      // ── Modal helpers ─────────────────────────────────────────────
+      function openModal(type) {
+        document.getElementById(type + "Modal").classList.add("is-open");
+      }
+      function closeModal(type) {
+        document.getElementById(type + "Modal").classList.remove("is-open");
+        editIds[type] = null;
+      }
+      function previewImg(previewId, src) {
+        const el = document.getElementById(previewId);
+        if (src) {
+          el.src = src;
+          el.classList.add("shown");
+        } else {
+          el.classList.remove("shown");
+        }
+      }
+      function setStatus(id, msg, type) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.className = "status-msg " + type;
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // RESERVATIONS
+      // ════════════════════════════════════════════════════════════
+      async function loadReservations() {
+        document.getElementById("resTable").innerHTML =
+          '<div class="loading">Loading…</div>';
+        try {
+          const data = await (await fetch("/api/reservations")).json();
+          allRes = data.reservations || [];
+          const today = new Date().toDateString(),
+            m = new Date().getMonth(),
+            y = new Date().getFullYear();
+          document.getElementById("statTotal").textContent = allRes.length;
+          document.getElementById("statToday").textContent = allRes.filter(
+            (r) => new Date(r.submittedAt).toDateString() === today,
+          ).length;
+          document.getElementById("statMonth").textContent = allRes.filter(
+            (r) => {
+              const d = new Date(r.submittedAt);
+              return d.getMonth() === m && d.getFullYear() === y;
+            },
+          ).length;
+          renderResTable(allRes);
+        } catch {
+          document.getElementById("resTable").innerHTML =
+            '<div class="no-data"><span>⚠️</span>Could not load.</div>';
+        }
+      }
+
+      function renderResTable(list) {
+        if (!list.length) {
+          document.getElementById("resTable").innerHTML =
+            '<div class="no-data"><span>📋</span>No reservations yet.</div>';
+          return;
+        }
+        document.getElementById("resTable").innerHTML =
+          `<table><thead><tr><th>Submitted</th><th>Name</th><th>Email</th><th>Phone</th><th>Guests</th><th>Date</th><th></th></tr></thead><tbody>
+      ${[...list]
+        .reverse()
+        .map(
+          (r) =>
+            `<tr><td>${fmtDate(r.submittedAt)}</td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td><span class="badge-cat">${esc(r.guests)}</span></td><td>${esc(r.date)}</td><td><button class="btn-delete" onclick="deleteReservation(${r.id})">✕ Delete</button></td></tr>`,
+        )
+        .join("")}
+    </tbody></table>`;
+      }
+
+      async function deleteReservation(id) {
+        if (!confirm("Delete this reservation?")) return;
+        await fetch(`/api/reservations/${id}`, { method: "DELETE" });
+        loadReservations();
+      }
+
+      document
+        .getElementById("resSearch")
+        .addEventListener("input", function () {
+          const q = this.value.toLowerCase();
+          renderResTable(
+            allRes.filter(
+              (r) =>
+                r.name?.toLowerCase().includes(q) ||
+                r.email?.toLowerCase().includes(q) ||
+                r.phone?.toLowerCase().includes(q),
+            ),
+          );
+        });
+
+      function exportCSV() {
+        if (!allRes.length) return alert("No reservations to export.");
+        const rows = allRes.map((r) =>
+          [r.id, r.name, r.email, r.phone, r.guests, r.date, r.submittedAt]
+            .map((v) => `"${v}"`)
+            .join(","),
+        );
+        const csv = [
+          ["ID", "Name", "Email", "Phone", "Guests", "Date", "Submitted"].join(
+            ",",
+          ),
+          ...rows,
+        ].join("\n");
+        Object.assign(document.createElement("a"), {
+          href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })),
+          download: "reservations.csv",
+        }).click();
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // MENU
+      // ════════════════════════════════════════════════════════════
+      async function loadMenu() {
+        document.getElementById("menuTable").innerHTML =
+          '<div class="loading">Loading…</div>';
+        try {
+          const data = await (await fetch("/api/menu")).json();
+          allMenu = data.menu || [];
+          document.getElementById("menuTotal").textContent = allMenu.length;
+          document.getElementById("menuCats").textContent = [
+            ...new Set(allMenu.map((i) => i.category)),
+          ].length;
+          const prices = allMenu
+            .map((i) => parseFloat(i.price.replace(/[^0-9.]/g, "")))
+            .filter(Boolean);
+          document.getElementById("menuAvg").textContent = prices.length
+            ? "$" +
+              (prices.reduce((a, b) => a + b, 0) / prices.length).toFixed(2)
+            : "—";
+          renderMenuTable(allMenu);
+        } catch {
+          document.getElementById("menuTable").innerHTML =
+            '<div class="no-data"><span>⚠️</span>Could not load.</div>';
+        }
+      }
+
+      function renderMenuTable(list) {
+        if (!list.length) {
+          document.getElementById("menuTable").innerHTML =
+            '<div class="no-data"><span>🍜</span>No menu items yet.</div>';
+          return;
+        }
+        document.getElementById("menuTable").innerHTML =
+          `<table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Description</th><th>Ingredients</th><th></th></tr></thead><tbody>
+      ${list.map((i) => `<tr><td><strong>${esc(i.name)}</strong></td><td><span class="badge-cat">${esc(i.category)}</span></td><td style="color:var(--gold)">${esc(i.price)}</td><td style="color:var(--muted);font-size:0.8rem">${esc(i.description)}</td><td style="color:var(--muted);font-size:0.8rem">${esc(i.ingredients)}</td><td><button class="btn-edit" onclick="editMenu(${i.id})">✎ Edit</button><button class="btn-delete" onclick="deleteMenu(${i.id})">✕</button></td></tr>`).join("")}
+    </tbody></table>`;
+      }
+
+      document
+        .getElementById("menuSearch")
+        .addEventListener("input", function () {
+          const q = this.value.toLowerCase();
+          renderMenuTable(
+            allMenu.filter(
+              (i) =>
+                i.name?.toLowerCase().includes(q) ||
+                i.category?.toLowerCase().includes(q),
+            ),
+          );
+        });
+
+      function editMenu(id) {
+        const i = allMenu.find((i) => i.id === id);
+        if (!i) return;
+        editIds.menu = id;
+        document.getElementById("menuModalTitle").textContent =
+          "Edit Menu Item";
+        document.getElementById("mName").value = i.name;
+        document.getElementById("mCategory").value = i.category;
+        document.getElementById("mPrice").value = i.price;
+        document.getElementById("mImage").value = i.image || "";
+        document.getElementById("mDesc").value = i.description || "";
+        document.getElementById("mIngr").value = i.ingredients || "";
+        document.getElementById("menuStatus").textContent = "";
+        openModal("menu");
+      }
+
+      async function saveMenu() {
+        const body = {
+          name: document.getElementById("mName").value.trim(),
+          category: document.getElementById("mCategory").value,
+          price: document.getElementById("mPrice").value.trim(),
+          image: document.getElementById("mImage").value.trim(),
+          description: document.getElementById("mDesc").value.trim(),
+          ingredients: document.getElementById("mIngr").value.trim(),
+        };
+        if (!body.name || !body.category || !body.price) {
+          setStatus("menuStatus", "Name, category and price required.", "err");
+          return;
+        }
+        try {
+          const res = await fetch(
+            editIds.menu ? `/api/menu/${editIds.menu}` : "/api/menu",
+            {
+              method: editIds.menu ? "PUT" : "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            },
+          );
+          const data = await res.json();
+          if (data.success) {
+            setStatus(
+              "menuStatus",
+              editIds.menu ? "✓ Updated!" : "✓ Added!",
+              "ok",
+            );
+            setTimeout(() => {
+              closeModal("menu");
+              loadMenu();
+            }, 700);
+          } else {
+            setStatus("menuStatus", data.message || "Error.", "err");
+          }
+        } catch {
+          setStatus("menuStatus", "Network error.", "err");
+        }
+      }
+
+      async function deleteMenu(id) {
+        if (!confirm("Delete this menu item?")) return;
+        await fetch(`/api/menu/${id}`, { method: "DELETE" });
+        loadMenu();
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // GALLERY
+      // ════════════════════════════════════════════════════════════
+      async function loadGallery() {
+        document.getElementById("galleryWrap").innerHTML =
+          '<div class="loading">Loading…</div>';
+        try {
+          const data = await (await fetch("/api/gallery")).json();
+          allGallery = data.gallery || [];
+          document.getElementById("galleryTotal").textContent =
+            allGallery.length;
+          document.getElementById("galleryLast").textContent = allGallery.length
+            ? fmtDate(
+                allGallery[allGallery.length - 1].addedAt ||
+                  new Date().toISOString(),
+              )
+            : "—";
+          if (!allGallery.length) {
+            document.getElementById("galleryWrap").innerHTML =
+              '<div class="no-data"><span>🖼️</span>No images yet.</div>';
+            return;
+          }
+          document.getElementById("galleryWrap").innerHTML =
+            `<div class="card-grid">${allGallery
+              .map(
+                (i) => `
+        <div class="admin-card">
+          <img src="${i.image}" alt="${esc(i.alt)}" onerror="this.style.height='60px'" />
+          <div class="admin-card__info"><div class="admin-card__sub">${esc(i.alt) || "No alt text"}</div></div>
+          <div class="admin-card__actions">
+            <button class="btn-edit" onclick="editGallery(${i.id})">✎ Edit</button>
+            <button class="btn-delete" onclick="deleteGallery(${i.id})">✕ Delete</button>
+          </div>
+        </div>`,
+              )
+              .join("")}</div>`;
+        } catch {
+          document.getElementById("galleryWrap").innerHTML =
+            '<div class="no-data"><span>⚠️</span>Could not load.</div>';
+        }
+      }
+
+      function editGallery(id) {
+        const i = allGallery.find((i) => i.id === id);
+        if (!i) return;
+        editIds.gallery = id;
+        document.getElementById("galleryModalTitle").textContent = "Edit Image";
+        document.getElementById("gImage").value = i.image || "";
+        document.getElementById("gAlt").value = i.alt || "";
+        previewImg("gPreview", i.image);
+        document.getElementById("galleryStatus").textContent = "";
+        openModal("gallery");
+      }
+
+      async function saveGallery() {
+        const body = {
+          image: document.getElementById("gImage").value.trim(),
+          alt: document.getElementById("gAlt").value.trim(),
+          addedAt: new Date().toISOString(),
+        };
+        if (!body.image) {
+          setStatus("galleryStatus", "Image path required.", "err");
+          return;
+        }
+        try {
+          const res = await fetch(
+            editIds.gallery
+              ? `/api/gallery/${editIds.gallery}`
+              : "/api/gallery",
+            {
+              method: editIds.gallery ? "PUT" : "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            },
+          );
+          const data = await res.json();
+          if (data.success) {
+            setStatus(
+              "galleryStatus",
+              editIds.gallery ? "✓ Updated!" : "✓ Added!",
+              "ok",
+            );
+            setTimeout(() => {
+              closeModal("gallery");
+              loadGallery();
+            }, 700);
+          } else {
+            setStatus("galleryStatus", data.message || "Error.", "err");
+          }
+        } catch {
+          setStatus("galleryStatus", "Network error.", "err");
+        }
+      }
+
+      async function deleteGallery(id) {
+        if (!confirm("Delete this image?")) return;
+        await fetch(`/api/gallery/${id}`, { method: "DELETE" });
+        loadGallery();
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // CHEFS
+      // ════════════════════════════════════════════════════════════
+      async function loadChefs() {
+        document.getElementById("chefsWrap").innerHTML =
+          '<div class="loading">Loading…</div>';
+        try {
+          const data = await (await fetch("/api/chefs")).json();
+          allChefs = data.chefs || [];
+          document.getElementById("chefsTotal").textContent = allChefs.length;
+          if (!allChefs.length) {
+            document.getElementById("chefsWrap").innerHTML =
+              '<div class="no-data"><span>👨‍🍳</span>No chefs yet.</div>';
+            return;
+          }
+          document.getElementById("chefsWrap").innerHTML =
+            `<div class="card-grid">${allChefs
+              .map(
+                (c) => `
+        <div class="admin-card">
+          <img src="${c.image}" alt="${esc(c.name)}" onerror="this.style.height='60px'" />
+          <div class="admin-card__info">
+            <div class="admin-card__name">${esc(c.name)}</div>
+            <div class="admin-card__sub">${esc(c.role)}</div>
+          </div>
+          <div class="admin-card__actions">
+            <button class="btn-edit" onclick="editChef(${c.id})">✎ Edit</button>
+            <button class="btn-delete" onclick="deleteChef(${c.id})">✕ Delete</button>
+          </div>
+        </div>`,
+              )
+              .join("")}</div>`;
+        } catch {
+          document.getElementById("chefsWrap").innerHTML =
+            '<div class="no-data"><span>⚠️</span>Could not load.</div>';
+        }
+      }
+
+      function editChef(id) {
+        const c = allChefs.find((c) => c.id === id);
+        if (!c) return;
+        editIds.chef = id;
+        document.getElementById("chefModalTitle").textContent = "Edit Chef";
+        document.getElementById("cName").value = c.name || "";
+        document.getElementById("cRole").value = c.role || "";
+        document.getElementById("cImage").value = c.image || "";
+        previewImg("cPreview", c.image);
+        document.getElementById("chefStatus").textContent = "";
+        openModal("chef");
+      }
+
+      async function saveChef() {
+        const body = {
+          name: document.getElementById("cName").value.trim(),
+          role: document.getElementById("cRole").value.trim(),
+          image: document.getElementById("cImage").value.trim(),
+        };
+        if (!body.name || !body.role) {
+          setStatus("chefStatus", "Name and role required.", "err");
+          return;
+        }
+        try {
+          const res = await fetch(
+            editIds.chef ? `/api/chefs/${editIds.chef}` : "/api/chefs",
+            {
+              method: editIds.chef ? "PUT" : "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            },
+          );
+          const data = await res.json();
+          if (data.success) {
+            setStatus(
+              "chefStatus",
+              editIds.chef ? "✓ Updated!" : "✓ Added!",
+              "ok",
+            );
+            setTimeout(() => {
+              closeModal("chef");
+              loadChefs();
+            }, 700);
+          } else {
+            setStatus("chefStatus", data.message || "Error.", "err");
+          }
+        } catch {
+          setStatus("chefStatus", "Network error.", "err");
+        }
+      }
+
+      async function deleteChef(id) {
+        if (!confirm("Delete this chef?")) return;
+        await fetch(`/api/chefs/${id}`, { method: "DELETE" });
+        loadChefs();
+      }
+
+      // ── Helpers ───────────────────────────────────────────────────
+      function fmtDate(iso) {
+        return new Date(iso).toLocaleString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      loadReservations();
+    </script>
+  </body>
+</html>

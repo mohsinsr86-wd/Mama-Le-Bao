@@ -1,0 +1,254 @@
+/* ===== Responsive — all media queries consolidated here ===== */
+/* Breakpoints:
+   - Mobile:  < 640px
+   - Tablet:  640px – 1023px
+   - Desktop: ≥ 1024px
+*/
+
+/* ===== Tablet & below ===== */
+@media (max-width: 1023px) {
+  :root {
+    --container-padding: 1.25rem;
+    --space-2xl: 4rem;
+  }
+
+  /* Header — collapse nav into drawer */
+  .nav__toggle {
+    display: flex;
+    order: 3;
+  }
+
+  .btn-hide {
+    display: none;
+  }
+
+  .nav__menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(320px, 85vw);
+    height: 100vh;
+    background-color: var(--color-bg-elevated);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 5rem 2rem 2rem;
+    gap: 1.75rem;
+    transition: right var(--transition-base);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+    z-index: 90;
+  }
+
+  .nav__menu.is-open {
+    right: 0;
+  }
+
+  .nav__cta {
+    margin-left: 0;
+    margin-right: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.7rem;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 70vh;
+  }
+
+  /* Features */
+  .features__grid {
+    grid-template-columns: repeat(2, 212px);
+  }
+
+  /* About */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about__media {
+    aspect-ratio: 3 / 2;
+    max-height: 420px;
+  }
+
+  /* Chefs */
+  .chef-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  /* Menu */
+  .menu__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Booking */
+  .booking__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Testimonials — 2 per view */
+  .testimonial-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  /* Contacts */
+  .contacts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts__map {
+    aspect-ratio: 16 / 9;
+  }
+
+  /*  */
+  /* ── Chefs decorative icons ── */
+  .chefs::before,
+  .chefs::after {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 639px) {
+  :root {
+    --container-padding: 1rem;
+    --space-2xl: 3rem;
+    --space-xl: 2.5rem;
+  }
+
+  .topbar__info {
+    gap: 0.75rem;
+  }
+
+  .topbar__info-item:first-child {
+    display: none; /* hide address, keep phone */
+  }
+
+  .nav__logo {
+    font-size: 1.4rem;
+  }
+
+  .nav__cta {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.03em;
+  }
+
+  .hero {
+    min-height: 60vh;
+    text-align: center;
+  }
+
+  .hero__inner {
+    margin-inline: auto;
+  }
+
+  /* About */
+  .about__stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .about__stat-number {
+    font-size: 1.5rem;
+  }
+
+  .about__stat-label {
+    font-size: 0.65rem;
+  }
+
+  /* Chefs — 1 per view on mobile */
+  .chef-card {
+    flex: 0 0 100%;
+  }
+
+  .chefs__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Menu */
+  .menu-item {
+    grid-template-columns: 70px 1fr;
+    grid-template-areas:
+      "img body"
+      "img price";
+    gap: 0.5rem 0.75rem;
+  }
+
+  .menu-item__img {
+    grid-area: img;
+    width: 70px;
+    height: 70px;
+  }
+  .menu-item__body {
+    grid-area: body;
+  }
+  .menu-item__price {
+    grid-area: price;
+    justify-self: start;
+  }
+
+  .menu__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Testimonials — 1 per view */
+  .testimonial-card {
+    flex: 0 0 100%;
+  }
+
+  /*  */
+  /* ── About image ── */
+  .about__media {
+    aspect-ratio: 3 / 2;
+    max-height: 280px;
+  }
+
+  /* ── Chefs decorative icons ── */
+  .chefs::before,
+  .chefs::after {
+    width: 80px;
+    height: 80px;
+  }
+
+  .chefs::before {
+    left: -20px;
+  }
+
+  .chefs::after {
+    right: -20px;
+  }
+
+  /*  */
+
+  /* ── About image mobile ── */
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__media {
+    aspect-ratio: 4 / 3;
+    max-height: 320px;
+    width: 100%;
+  }
+
+  .about__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+}

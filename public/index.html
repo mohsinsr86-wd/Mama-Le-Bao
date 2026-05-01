@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mama Lê Bao — Vietnamese Restaurant</title>
+    <meta
+      name="description"
+      content="Step into Mama Lê Bao, where every bite feels like home. Authentic Vietnamese cuisine in Port Huron, MI."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS (order matters) -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections/header.css" />
+    <link rel="stylesheet" href="css/sections/hero.css" />
+    <link rel="stylesheet" href="css/sections/features.css" />
+    <link rel="stylesheet" href="css/sections/about.css" />
+    <link rel="stylesheet" href="css/sections/chefs.css" />
+    <link rel="stylesheet" href="css/sections/special.css" />
+    <link rel="stylesheet" href="css/sections/menu.css" />
+    <link rel="stylesheet" href="css/sections/booking.css" />
+    <link rel="stylesheet" href="css/sections/gallery.css" />
+    <link rel="stylesheet" href="css/sections/testimonials.css" />
+    <link rel="stylesheet" href="css/sections/contacts.css" />
+    <link rel="stylesheet" href="css/sections/footer.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <!-- <a
+    href="/admin.html"
+    style="
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #c9a84c;
+      color: #000;
+      font-family: &quot;Oswald&quot;, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 10px 18px;
+      text-decoration: none;
+      text-transform: uppercase;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    "
+    >⚙ Admin</a
+  > -->
+
+  <!-- ===== Admin Auth Modal ===== -->
+  <div
+    id="adminAuthOverlay"
+    style="
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    "
+  >
+    <div
+      style="
+        background: #1a1a1a;
+        border: 1px solid #2e2e2e;
+        padding: 40px;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 16px;
+        position: relative;
+      "
+    >
+      <!-- Close -->
+      <button
+        onclick="closeAdminAuth()"
+        style="
+          position: absolute;
+          top: 14px;
+          right: 16px;
+          background: none;
+          border: none;
+          color: #888;
+          font-size: 1.2rem;
+          cursor: pointer;
+        "
+      >
+        ✕
+      </button>
+
+      <!-- Title -->
+      <p
+        style="
+          font-family: &quot;Dancing Script&quot;, cursive;
+          color: #c9a84c;
+          font-size: 1rem;
+          margin-bottom: 4px;
+        "
+      >
+        Restricted Area
+      </p>
+      <h2
+        style="
+          font-family: &quot;Oswald&quot;, sans-serif;
+          font-size: 1.6rem;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: #f0ece4;
+          margin-bottom: 24px;
+        "
+      >
+        ADMIN LOGIN
+      </h2>
+
+      <!-- Username -->
+      <div style="margin-bottom: 14px">
+        <label
+          style="
+            display: block;
+            font-family: &quot;Oswald&quot;, sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+          "
+          >Username</label
+        >
+        <input
+          id="adminUser"
+          type="text"
+          placeholder="Enter username"
+          style="
+            width: 100%;
+            background: #222;
+            border: 1px solid #2e2e2e;
+            color: #f0ece4;
+            font-family: &quot;Oswald&quot;, sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            outline: none;
+            box-sizing: border-box;
+          "
+          onkeydown="if (event.key === 'Enter') checkAdminAuth();"
+        />
+      </div>
+
+      <!-- Password -->
+      <div style="margin-bottom: 20px">
+        <label
+          style="
+            display: block;
+            font-family: &quot;Oswald&quot;, sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+          "
+          >Password</label
+        >
+        <input
+          id="adminPass"
+          type="password"
+          placeholder="Enter password"
+          style="
+            width: 100%;
+            background: #222;
+            border: 1px solid #2e2e2e;
+            color: #f0ece4;
+            font-family: &quot;Oswald&quot;, sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            outline: none;
+            box-sizing: border-box;
+          "
+          onkeydown="if (event.key === 'Enter') checkAdminAuth();"
+        />
+      </div>
+
+      <!-- Error msg -->
+      <p
+        id="adminAuthError"
+        style="
+          font-family: &quot;Oswald&quot;, sans-serif;
+          font-size: 0.8rem;
+          color: #e53935;
+          letter-spacing: 1px;
+          margin-bottom: 14px;
+          min-height: 18px;
+        "
+      ></p>
+
+      <!-- Submit -->
+      <button
+        onclick="checkAdminAuth()"
+        style="
+          width: 100%;
+          background: #c9a84c;
+          color: #000;
+          border: none;
+          font-family: &quot;Oswald&quot;, sans-serif;
+          font-size: 0.85rem;
+          font-weight: 600;
+          letter-spacing: 2px;
+          padding: 12px;
+          cursor: pointer;
+          text-transform: uppercase;
+        "
+      >
+        Enter Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Admin Floating Button ===== -->
+  <a
+    onclick="openAdminAuth()"
+    style="
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #c9a84c;
+      color: #000;
+      font-family: &quot;Oswald&quot;, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 10px 18px;
+      text-decoration: none;
+      text-transform: uppercase;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    "
+    >⚙ Admin</a
+  >
+
+  <script>
+    // ── Set your credentials here ──────────────────────────────
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_PASSWORD = "mamalebao2024";
+    // ──────────────────────────────────────────────────────────
+
+    function openAdminAuth() {
+      document.getElementById("adminUser").value = "";
+      document.getElementById("adminPass").value = "";
+      document.getElementById("adminAuthError").textContent = "";
+      const overlay = document.getElementById("adminAuthOverlay");
+      overlay.style.display = "flex";
+      document.body.style.overflow = "hidden"; // ← lock scroll
+      setTimeout(() => document.getElementById("adminUser").focus(), 100);
+    }
+
+    function closeAdminAuth() {
+      document.getElementById("adminAuthOverlay").style.display = "none";
+      document.body.style.overflow = ""; // ← restore scroll
+    }
+
+    function checkAdminAuth() {
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+      const err = document.getElementById("adminAuthError");
+
+      if (!user || !pass) {
+        err.textContent = "Please enter both username and password.";
+        return;
+      }
+
+      if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+        err.textContent = "";
+        closeAdminAuth();
+        window.location.href = "/admin.html";
+      } else {
+        err.textContent = "Incorrect username or password.";
+        document.getElementById("adminPass").value = "";
+        document.getElementById("adminPass").focus();
+      }
+    }
+
+    // Close on overlay click
+    document
+      .getElementById("adminAuthOverlay")
+      .addEventListener("click", function (e) {
+        if (e.target === this) closeAdminAuth();
+      });
+  </script>
+
+  <body>
+    <!-- ===== 1. HEADER ===== -->
+    <header class="site-header">
+      <!-- Top bar -->
+      <div class="topbar">
+        <div class="container topbar__inner">
+          <div class="topbar__info">
+            <span class="topbar__info-item">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              4239 Lapeer Rd, Port Huron, MI 48060
+            </span>
+            <a class="topbar__info-item" href="tel:+18004786251">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                />
+              </svg>
+              +1 (800) 478-62-51
+            </a>
+          </div>
+          <div class="topbar__socials">
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main nav -->
+      <div class="container">
+        <nav class="nav" aria-label="Primary">
+          <a href="#" class="nav__logo">MAMA LÊ <span>BAO</span></a>
+
+          <ul class="nav__menu" id="navMenu">
+            <li><a href="#home" class="nav__link is-active">Home</a></li>
+            <li><a href="#about" class="nav__link">About Us</a></li>
+            <li><a href="#menu" class="nav__link">Menu</a></li>
+            <li><a href="#gallery" class="nav__link">Gallery</a></li>
+            <li><a href="#contacts" class="nav__link">Contacts</a></li>
+            <a href="#booking" class="btn btn-primary nav__cta"
+              >Book Your Table</a
+            >
+          </ul>
+
+          <a href="#booking" class="btn btn-primary nav__cta btn-hide"
+            >Book Your Table</a
+          >
+
+          <button
+            class="nav__toggle"
+            id="navToggle"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 2. HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero__inner">
+          <p class="hero__eyebrow">Welcome to</p>
+          <h1 class="hero__title">Step Into Mama Lê Bao</h1>
+          <p class="hero__tagline">
+            Step into Mama Lê Bao, where every bite feels like home
+          </p>
+          <a href="#booking" class="btn btn-primary">Your Table is Waiting</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. FEATURE CARDS ===== -->
+    <section class="features" aria-label="Why choose us">
+      <div class="container">
+        <div class="features__grid">
+          <div class="feature-card">
+            <div class="feature-card__icon">
+              <img src="assets/icons/chef.png" alt="" />
+            </div>
+            <h3 class="feature-card__title">Experienced Chefs</h3>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">
+              <img src="assets/icons/recipe-book.png" alt="" />
+            </div>
+            <h3 class="feature-card__title">Original Recipes</h3>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">
+              <img src="assets/icons/ice-bucket.png" alt="" />
+            </div>
+            <h3 class="feature-card__title">Fresh Ingredients</h3>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">
+              <img src="assets/icons/location.png" alt="" />
+            </div>
+            <h3 class="feature-card__title">Convenient Location</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. ABOUT US ===== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__copy">
+            <p class="section-eyebrow">Few words about us</p>
+            <h2 class="section-title">ABOUT US</h2>
+            <p>
+              At Mama Lê Bao, we don't just serve food — we share a legacy.
+              Rooted in the heart of Vietnam, our dishes are inspired by family
+              recipes passed down through generations. Every bowl, every bite,
+              carries the warmth of home and the comfort of tradition.
+            </p>
+            <p>
+              Behind Mama Lê Bao is its founder, Lê Bao, whose passion for
+              Vietnamese cuisine was born in her grandmother's kitchen. What
+              started as a love for simple, soulful meals has grown into a
+              mission to bring authentic Vietnamese flavors to your table —
+              fresh, honest, and full of heart.
+            </p>
+
+            <p class="about__signature">Serving With Love,</p>
+
+            <div class="about__stats">
+              <div class="about__stat">
+                <div class="about__stat-number">100+</div>
+                <div class="about__stat-label">Visitors Daily</div>
+              </div>
+              <div class="about__stat">
+                <div class="about__stat-number">100%</div>
+                <div class="about__stat-label">Positive Feedback</div>
+              </div>
+              <div class="about__stat">
+                <div class="about__stat-number">25+</div>
+                <div class="about__stat-label">Awards</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__media">
+            <img
+              src="assets/images/chef-founder.png"
+              alt="Mama Lê Bao — Chef and Founder"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. OUR CHEFS SLIDER ===== -->
+    <section class="chefs" aria-label="Our Chefs">
+      <div class="container">
+        <div class="chefs__header">
+          <div class="chefs__header-text">
+            <p class="section-eyebrow">Meet Our Chefs</p>
+            <h2 class="section-title">OUR CHEFS</h2>
+          </div>
+          <div class="chefs__nav">
+            <button
+              class="chefs__nav-btn"
+              id="chefsPrev"
+              aria-label="Previous chefs"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              class="chefs__nav-btn"
+              id="chefsNext"
+              aria-label="Next chefs"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="chefs__track-wrap">
+          <div class="chefs__track" id="chefsTrack">
+            <!-- Loaded dynamically from /api/chefs -->
+          </div>
+        </div>
+
+        <div class="chefs__dots" id="chefsDots"></div>
+      </div>
+    </section>
+
+    <!-- ===== 6. FRIDAY SPECIAL ===== -->
+    <section class="special" aria-label="Friday Special">
+      <div class="container">
+        <div class="special__inner">
+          <p class="special__eyebrow">Special Friday</p>
+          <h2 class="special__title"><span>30% OFF</span> — Friday Special!</h2>
+          <a href="#booking" class="btn btn-primary">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. MENU ===== -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="menu__header">
+          <div class="menu__header-text">
+            <p class="section-eyebrow">Our Menu</p>
+            <h2 class="section-title">MENU</h2>
+          </div>
+          <div class="menu__tabs" role="tablist" id="menuTabs">
+            <button class="menu__tab is-active" data-category="all" role="tab">
+              All
+            </button>
+            <button class="menu__tab" data-category="starter" role="tab">
+              Starter
+            </button>
+            <button class="menu__tab" data-category="main" role="tab">
+              Main
+            </button>
+            <button class="menu__tab" data-category="soup" role="tab">
+              Soup
+            </button>
+            <button class="menu__tab" data-category="rice" role="tab">
+              Rice
+            </button>
+            <button class="menu__tab" data-category="drink" role="tab">
+              Drink
+            </button>
+          </div>
+        </div>
+
+        <div class="menu__grid" id="menuGrid">
+          <article class="menu-item" data-category="main">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-1.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="main">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-2.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="main">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-3.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="starter">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-4.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="soup">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-5.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="rice">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-6.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="drink">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-7.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="main">
+            <div class="menu-item__img">
+              <img
+                src="assets/images/menu-8.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <div class="menu-item__body">
+              <div class="menu-item__head">
+                <h3 class="menu-item__name">Sticky Grilled Chicken</h3>
+                <div class="menu-item__price">$20.50</div>
+              </div>
+              <p class="menu-item__desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+              <p class="menu-item__ingredients">
+                Bone-in pork chops, honey, red pepper, cumin, apple cider
+                vinegar, vegetable oil
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. BOOK A TABLE ===== -->
+    <section class="booking" id="booking">
+      <div class="container">
+        <p class="section-eyebrow">Reservations</p>
+        <h2 class="section-title">BOOK A TABLE</h2>
+
+        <div class="booking__grid">
+          <!-- Calendar -->
+          <div class="calendar" id="calendar">
+            <div class="calendar__header">
+              <button
+                class="calendar__nav-btn"
+                id="calPrev"
+                aria-label="Previous month"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <div class="calendar__title" id="calTitle">JULY 2025</div>
+              <button
+                class="calendar__nav-btn"
+                id="calNext"
+                aria-label="Next month"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+            <div class="calendar__grid" id="calGrid"></div>
+          </div>
+
+          <!-- Form -->
+          <form class="booking-form" id="bookingForm" novalidate>
+            <!-- Web3Forms required fields — replace PASTE_YOUR_ACCESS_KEY_HERE with your key from web3forms.com -->
+            <!-- <input
+              type="hidden"
+              name="access_key"
+              value="PASTE_YOUR_ACCESS_KEY_HERE"
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="New Reservation — Mama Lê Bao"
+            />
+            <input type="hidden" name="from_name" value="Mama Lê Bao Website" />
+            <input
+              type="hidden"
+              name="reservation_date"
+              id="reservationDate"
+              value=""
+            /> -->
+            <!-- Anti-spam honeypot (bots fill this, humans don't see it) -->
+            <input
+              type="checkbox"
+              name="botcheck"
+              style="display: none"
+              tabindex="-1"
+              autocomplete="off"
+            />
+
+            <select class="booking-form__field" name="guests" required>
+              <option value="">Guests</option>
+              <option>1 person</option>
+              <option>2 people</option>
+              <option>3 people</option>
+              <option>4 people</option>
+              <option>5+ people</option>
+            </select>
+            <input
+              class="booking-form__field"
+              type="text"
+              name="name"
+              placeholder="Name"
+              required
+            />
+            <input
+              class="booking-form__field"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            />
+            <input
+              class="booking-form__field"
+              type="tel"
+              name="phone"
+              placeholder="Phone"
+              required
+            />
+            <button
+              type="submit"
+              class="btn btn-primary booking-form__submit"
+              id="bookingSubmit"
+            >
+              <span class="btn__label">Reservation</span>
+              <span class="btn__spinner" aria-hidden="true"></span>
+            </button>
+            <p
+              class="booking-form__status"
+              id="bookingStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. GALLERY ===== -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <p class="section-eyebrow">Few words about us</p>
+        <h2 class="section-title">GALLERY</h2>
+
+        <div class="gallery__grid">
+          <!-- <div class="gallery__item">
+            <img
+              src="assets/images/gallery-1.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="gallery__item">
+            <img
+              src="assets/images/gallery-2.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="gallery__item">
+            <img
+              src="assets/images/gallery-3.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="gallery__item">
+            <img
+              src="assets/images/gallery-4.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="gallery__item">
+            <img
+              src="assets/images/gallery-5.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="gallery__item">
+            <img
+              src="assets/images/gallery-6.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. TESTIMONIALS ===== -->
+    <section class="testimonials" aria-label="Testimonials">
+      <div class="container">
+        <p class="section-eyebrow">Clients</p>
+        <h2 class="section-title">TESTIMONIALS</h2>
+
+        <div class="testimonials__track-wrap">
+          <div class="testimonials__track" id="testimonialsTrack">
+            <article class="testimonial-card">
+              <p class="testimonial-card__quote">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna.
+              </p>
+              <div class="testimonial-card__person">
+                <img
+                  class="testimonial-card__avatar"
+                  src="assets/images/client-1.png"
+                  alt=""
+                  onerror="this.style.visibility = 'hidden'"
+                />
+                <div class="testimonial-card__info">
+                  <div class="testimonial-card__name">Richard Nauz</div>
+                  <div
+                    class="testimonial-card__stars"
+                    aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-card__quote">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna.
+              </p>
+              <div class="testimonial-card__person">
+                <img
+                  class="testimonial-card__avatar"
+                  src="assets/images/client-2.png"
+                  alt=""
+                  onerror="this.style.visibility = 'hidden'"
+                />
+                <div class="testimonial-card__info">
+                  <div class="testimonial-card__name">Amira Johnson</div>
+                  <div
+                    class="testimonial-card__stars"
+                    aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-card__quote">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna.
+              </p>
+              <div class="testimonial-card__person">
+                <img
+                  class="testimonial-card__avatar"
+                  src="assets/images/client-3.png"
+                  alt=""
+                  onerror="this.style.visibility = 'hidden'"
+                />
+                <div class="testimonial-card__info">
+                  <div class="testimonial-card__name">Marcus Chen</div>
+                  <div
+                    class="testimonial-card__stars"
+                    aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                      <polygon
+                        points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- <div class="testimonials__controls">
+          <button
+            class="testimonials__nav-btn"
+            id="testiPrev"
+            aria-label="Previous testimonials"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="testimonials__dots" id="testiDots"></div>
+          <button
+            class="testimonials__nav-btn"
+            id="testiNext"
+            aria-label="Next testimonials"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div> -->
+      </div>
+    </section>
+
+    <!-- ===== 11. CONTACTS ===== -->
+    <section class="contacts" id="contacts">
+      <div class="container">
+        <div class="contacts__grid">
+          <div class="contacts__info">
+            <p class="section-eyebrow">Address</p>
+            <h2 class="section-title">CONTACTS</h2>
+
+            <div class="contacts__list">
+              <div class="contacts__item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                4239 Lapeer Rd, Port Huron, MI 48060
+              </div>
+
+              <a href="tel:+18004786251" class="contacts__item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                  />
+                </svg>
+                +1 (800) 478-62-51
+              </a>
+
+              <div class="contacts__item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                We are open Mon–Fri: 10am – 8pm
+              </div>
+            </div>
+
+            <div class="contacts__socials">
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="Instagram">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contacts__map">
+            <iframe
+              src="https://www.google.com/maps?q=4239+Lapeer+Rd,+Port+Huron,+MI+48060&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mama Lê Bao location"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 12. FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span
+          >Copyright © <span id="footerYear">2025</span>. All rights reserved.
+        </span>
+        <a href="#">Terms of use</a>
+        <span>and</span>
+        <a href="#">Privacy Policy</a>
+        <span>.</span>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Scripts -->
+    <script src="js/main.js" defer></script>
+    <script src="js/chefs-slider.js" defer></script>
+    <script src="js/testimonials-slider.js" defer></script>
+    <script src="js/menu-tabs.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/chefs-slider.js" defer></script>
+
+    <!-- etc -->
+  </body>
+</html>

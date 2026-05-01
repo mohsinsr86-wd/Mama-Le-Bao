@@ -1,0 +1,6 @@
+(
+echo EMAIL_USER=mohsinsr86@gmail.com
+echo EMAIL_PASS=ymyoiebegodohbpv
+echo OWNER_EMAIL=mohsinsr86@gmail.com
+echo PORT=3000
+) > .env

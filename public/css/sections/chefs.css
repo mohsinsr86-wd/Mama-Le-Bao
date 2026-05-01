@@ -1,0 +1,146 @@
+/* ===== Our Chefs slider ===== */
+
+.chefs {
+  position: relative;
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.chefs::before,
+.chefs::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+.chefs::before {
+  top: 0;
+  left: -50px;
+  background-image: url('../../assets/icons/image 1.png');
+  transform: translateY(-20%);
+}
+
+.chefs::after {
+  bottom: 0;
+  right: -50px;
+  background-image: url('../../assets/icons/image 2.png');
+  transform: translateY(20%);
+}
+
+.chefs__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-md);
+  gap: 1rem;
+}
+
+.chefs__header-text .section-title {
+  margin-bottom: 0;
+}
+
+.chefs__nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chefs__nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.chefs__nav-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-text-dark);
+  border-color: var(--color-accent);
+}
+
+.chefs__nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chefs__track-wrap {
+  overflow: hidden;
+}
+
+.chefs__track {
+  display: flex;
+  gap: 1rem;
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.chef-card {
+  flex: 0 0 calc((100% - 3rem) / 4); /* 4 per row desktop, gap 1rem */
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+
+.chef-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.chef-card:hover img {
+  transform: scale(1.05);
+}
+
+.chef-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  color: var(--color-text);
+}
+
+.chef-card__name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.chef-card__role {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Dots */
+.chefs__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.chefs__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.chefs__dot.is-active {
+  background-color: var(--color-accent);
+  transform: scale(1.3);
+}

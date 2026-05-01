@@ -1,0 +1,2 @@
+- [Project: Mama Lê Bao](project_mama_le_bao.md) — Vietnamese restaurant landing page, Figma reference, vanilla HTML/CSS/JS, section-by-section build
+- [User preferences](user_preferences.md) — wants pixel-accurate reproduction, full responsive (desktop/tablet/mobile), testimonial slider must work cleanly

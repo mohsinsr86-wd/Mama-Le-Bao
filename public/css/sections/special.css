@@ -1,0 +1,64 @@
+/* ===== Friday Special banner ===== */
+
+.special {
+  position: relative;
+  padding-block: var(--space-xl);
+  background-color: var(--color-bg-elevated);
+  background-image:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.45) 55%, rgba(10, 10, 10, 0.1) 100%),
+    url('../../assets/images/special-bg.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.special::before,
+.special::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.special::before {
+  top: 0;
+  background-image: url('../../assets/images/brush-top.png');
+  transform: translateY(-50%);
+}
+
+.special::after {
+  bottom: 0;
+  background-image: url('../../assets/images/brush-bottom.png');
+  transform: translateY(50%);
+}
+
+.special__inner {
+  max-width: 520px;
+}
+
+.special__eyebrow {
+  font-family: var(--font-display);
+  color: var(--color-accent);
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.special__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.special__title span {
+  color: var(--color-accent);
+}
